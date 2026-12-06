@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Secret Santa · 26 décembre</title>
+  <link rel="icon" href="assets/art/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== Accueil ========== -->
+  <header class="bande accueil-bande">
+    <nav class="menu" aria-label="Sommaire">
+      <span class="menu-date">26.12.2026</span>
+      <a href="#programme">Programme</a>
+      <a href="#tirage">Le bonnet de Secret Santa</a>
+      <a href="#souvenirs">Galerie</a>
+    </nav>
+
+    <div class="une">
+      <p class="date-verticale" aria-hidden="true">26 décembre 2026 · Narbonne</p>
+      <img class="une-sapin" src="assets/art/sapin-encre.jpg" width="635" height="783" alt="Sapin dessiné à l'encre, avec un ruban rouge et des boules dorées">
+      <div class="une-titre">
+        <h1>Secret <em>Santa</em></h1>
+        <div class="compte" id="decompte" aria-live="polite"></div>
+      </div>
+      <p class="accroche">Le 26 décembre, on se donne rendez-vous à Narbonne pour finir les fêtes ensemble, autour d'un verre et d'un bon repas.</p>
+      <p class="accroche accroche-suite">À cette occasion, nous vous proposons d'organiser un Secret Santa, ou père Noël secret. Le principe : chacun tire un prénom au sort et prépare pour cette personne un petit cadeau, simple mais qui lui fera plaisir, sans rien lui dire.</p>
+      <div class="boutons">
+        <a class="bouton bouton-contour" href="#programme">Le programme</a>
+        <a class="bouton" href="#tirage">Le bonnet de Secret Santa</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== Programme et plan ========== -->
+    <section class="bande separe" id="programme" aria-labelledby="titre-programme">
+      <div class="programme-mise">
+        <figure class="plan">
+          <div class="plan-dessin">
+            <img src="assets/art/plan-dessin.jpg" width="2048" height="1536" alt="Dessin à l'encre du centre de Narbonne : les Halles au bord du canal de la Robine, la promenade arborée avec son manège, le pont des Marchands, les chalets du marché de Noël de l'autre côté du canal, le palais des Archevêques et la cathédrale Saint-Just.">
+            <svg viewBox="0 0 2048 1536" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g class="epingle" data-etape="0" transform="translate(215 975)">
+                <g class="epingle-corps"><ellipse cx="0" cy="4" rx="26" ry="9" fill="#14234a" opacity=".18"/><path d="M0 0 C -14 -34 -50 -62 -50 -100 A 50 50 0 1 1 50 -100 C 50 -62 14 -34 0 0 Z" fill="#b3261e" stroke="#fff" stroke-width="6"/><circle cx="0" cy="-100" r="19" fill="#fff"/></g>
+              </g>
+              <g class="epingle" data-etape="1" transform="translate(395 930)">
+                <g class="epingle-corps"><ellipse cx="0" cy="4" rx="26" ry="9" fill="#14234a" opacity=".18"/><path d="M0 0 C -14 -34 -50 -62 -50 -100 A 50 50 0 1 1 50 -100 C 50 -62 14 -34 0 0 Z" fill="#14234a" stroke="#fff" stroke-width="6"/><circle cx="0" cy="-100" r="19" fill="#fff"/></g>
+              </g>
+              <g class="epingle" data-etape="2" transform="translate(1090 720)">
+                <g class="epingle-corps"><ellipse cx="0" cy="4" rx="26" ry="9" fill="#14234a" opacity=".18"/><path d="M0 0 C -14 -34 -50 -62 -50 -100 A 50 50 0 1 1 50 -100 C 50 -62 14 -34 0 0 Z" fill="#2f6b4f" stroke="#fff" stroke-width="6"/><circle cx="0" cy="-100" r="19" fill="#fff"/></g>
+              </g>
+            </svg>
+          </div>
+        </figure>
+        <div class="programme-cote">
+          <p class="sur-titre">Le 26 décembre</p>
+          <h2 id="titre-programme">Le <em>programme</em></h2>
+          <ol class="etapes" id="etapes"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Tirage ========== -->
+    <section class="bande separe" id="tirage" aria-labelledby="titre-tirage">
+      <div class="tirage">
+        <div class="tirage-mise">
+          <div class="urne">
+            <img src="assets/art/bonnet.png" alt="">
+            <p class="restants" id="restants" aria-live="polite">Un instant…</p>
+          </div>
+          <div>
+            <div class="entete-section entete-droite">
+              <p class="sur-titre">Découvre qui tu devras gâter</p>
+              <h2 id="titre-tirage">Dans la peau de <em>Secret Santa</em></h2>
+              <p class="consigne" id="consigne"></p>
+            </div>
+            <p class="erreur" id="erreur" role="alert" hidden></p>
+            <div class="guirlandes" id="guirlandes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Souvenirs ========== -->
+    <section class="bande" id="souvenirs" aria-labelledby="titre-souvenirs">
+      <div class="galerie-tete"><div class="entete-section">
+        <p class="sur-titre">Souvenirs</p>
+        <h2 id="titre-souvenirs">La <em>galerie</em></h2>
+        <p class="sous-titre" id="souvenirs-texte">Après la fête, on rassemble ici les plus belles photos de la journée. Pensez à en prendre !</p>
+        <a class="bouton bouton-contour" id="lien-album" href="#" target="_blank" rel="noopener" hidden>Ouvrir l'album partagé</a>
+      </div></div>
+      <div class="carrousel" id="carrousel" hidden>
+        <div class="piste" id="photos"></div>
+        <div class="fleches"><button type="button" class="fleche" id="car-prec" aria-label="Photos précédentes">‹</button><button type="button" class="fleche" id="car-suiv" aria-label="Photos suivantes">›</button></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied"><img src="assets/art/pied-gauche.png" alt=""><p>Joyeux Noël à toutes et tous !<span>Hâte de vous retrouver et bonne chasse aux cadeaux</span></p><img src="assets/art/pied-droite.png" alt=""></footer>
+
+  <!-- ========== Fenêtre du tirage ========== -->
+  <div class="fond" id="fenetre" hidden>
+    <div class="fenetre" role="dialog" aria-modal="true" aria-labelledby="fenetre-titre">
+
+      <div class="etape" id="etape-confirmer">
+        <h3 id="fenetre-titre">Bonjour <em id="confirmer-nom"></em></h3>
+        <p>Si ce n'est pas toi, reviens en arrière. Prêt à découvrir de qui tu seras le Secret Santa ?</p>
+        <div class="boutons">
+          <button type="button" class="bouton bouton-contour" data-fermer>Oups, ce n'est pas moi</button>
+          <button type="button" class="bouton" id="btn-piocher">Ouvrir le bonnet</button>
+        </div>
+      </div>
+
+      <div class="etape" id="etape-attente" hidden>
+        <div class="pioche-bonnet" aria-hidden="true"><span class="pioche-billet"></span><img src="assets/art/bonnet.png" alt=""></div>
+        <p class="attente-texte">Un prénom arrive…</p>
+      </div>
+
+      <div class="etape" id="etape-papier" hidden>
+        <p class="petit">Personne ne regarde par-dessus ton épaule ? Alors retourne ton billet. Regarde bien : il ne s'affichera qu'une fois.</p>
+        <button type="button" class="papier" id="papier" aria-label="Retourner le billet">
+          <span class="papier-interieur">
+            <span class="papier-face">
+              <span class="papier-souche">N°<b class="papier-num"></b></span>
+              <span class="papier-corps"><small>Secret Santa</small><span class="papier-titre">Narbonne 2026</span><small class="papier-aide">Retourne-moi</small></span>
+            </span>
+            <span class="papier-dos">
+              <span class="papier-souche">N°<b class="papier-num"></b></span>
+              <span class="papier-corps"><small><span id="papier-qui"></span>, tu es le père Noël secret de</small><span class="papier-nom" id="papier-nom"></span></span>
+            </span>
+          </span>
+        </button>
+        <p class="garde-secret" id="garde-secret" hidden>Retiens bien ce prénom et bonne chasse au cadeau.</p>
+        <div class="boutons">
+          <button type="button" class="bouton" data-fermer>Compris</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== Agrandissement des photos ========== -->
+  <div class="fond fond-sombre" id="visionneuse" hidden>
+    <figure class="visionneuse" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+      <img id="visionneuse-img" src="" alt="">
+      <figcaption id="visionneuse-legende"></figcaption>
+      <button type="button" class="vis-btn vis-prec" id="vis-prec" aria-label="Photo précédente">‹</button>
+      <button type="button" class="vis-btn vis-suiv" id="vis-suiv" aria-label="Photo suivante">›</button>
+      <button type="button" class="vis-btn vis-fermer" id="vis-fermer" aria-label="Fermer">×</button>
+    </figure>
+  </div>
+
+  <canvas id="neige" aria-hidden="true"></canvas>
+  <canvas id="confettis" aria-hidden="true"></canvas>
+
+  <script src="data/config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
