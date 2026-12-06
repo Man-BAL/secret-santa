@@ -231,6 +231,12 @@
       const l = document.createElement('span');
       l.className = 'moment-lieu';
       l.textContent = e.lieu;
+      if (e.heure) {
+        const h = document.createElement('span');
+        h.className = 'moment-heure';
+        h.textContent = e.heure;
+        texte.append(h);
+      }
       texte.append(l);
       li.append(ico, texte);
       li.addEventListener('mouseenter', () => activerEtape(i));

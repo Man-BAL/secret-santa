@@ -23,12 +23,12 @@ window.SECRET_SANTA = {
       icone: 'apero',
     },
     {
-      heure: 'Midi',
+      heure: '13h',
       lieu: 'Déjeuner au Central',
       icone: 'repas',
     },
     {
-      heure: 'Ensuite',
+      heure: '',
       lieu: 'Balade au marché de Noël',
       icone: 'marche',
     },

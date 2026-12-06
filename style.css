@@ -544,7 +544,7 @@ h1 em { display: block; margin-left: .9em; }
   .date-verticale { display: none; }
   .une { padding-left: 0; }
   .une-titre .compte { position: static; transform: none; margin-top: 18px; }
-  .etapes { display: grid; gap: 22px; margin-bottom: 26px; padding-left: 16px; }
+  .etapes { display: grid; gap: 22px; margin-bottom: 26px; padding-left: 0; }
   .moment { position: relative; inset: auto !important; }
   .plan figcaption { flex-direction: column; align-items: flex-start; }
 }
@@ -734,3 +734,9 @@ h1 em { display: block; margin-left: .9em; }
   .pied p { flex: 1; }
   .pied p span { font-size: 14px; }
 }
+
+/* Heures et réservation dans le programme */
+#programme .moment-heure { font-size: 12px; letter-spacing: .06em; text-transform: none; }
+#programme .moment-lieu { margin-top: 1px; }
+.moment.actif .moment-heure { color: rgba(255, 255, 255, .75); }
+.programme-note { margin: 12px 0 0; font-size: 13px; font-weight: 600; color: var(--gris); }
