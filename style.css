@@ -229,7 +229,7 @@ h1 em { display: block; margin-left: .9em; }
   background: #fff;
   box-shadow: 0 10px 26px rgba(20, 35, 74, .14);
   cursor: pointer;
-  transition: background .2s, transform .2s;
+  transition: background .2s;
 }
 .moment-icone {
   flex: none;
@@ -243,7 +243,7 @@ h1 em { display: block; margin-left: .9em; }
 .moment-heure { display: block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--rouge); }
 .moment-lieu { display: block; margin-top: 3px; font-size: 20px; font-weight: 700; line-height: 1.15; color: var(--nuit); }
 
-.moment.actif { background: var(--nuit); transform: translateX(6px); }
+.moment.actif { background: var(--nuit); }
 .moment.actif .moment-lieu { color: #fff; }
 
 .plan { margin: 0; width: 100%; }
@@ -726,6 +726,8 @@ h1 em { display: block; margin-left: .9em; }
   #tirage h2 { white-space: normal; font-size: 32px; }
   .billets { columns: 1; }
   #tirage .billet { font-size: 18px; }
+
+  #programme .etapes { padding-left: 0; }
 
   .pied { gap: 10px; padding: 22px 12px 26px; font-size: 22px; }
   .pied img { width: 70px; flex: none; }
