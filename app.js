@@ -195,6 +195,7 @@
     $('papier').classList.remove('ouvert');
     $('papier').disabled = false;
     $('garde-secret').hidden = true;
+    $('boutons-compris').hidden = true;
     $('papier').dataset.fete = nouveau ? '1' : '';
     etape('etape-papier');
     ouvrirFenetre();
@@ -206,6 +207,7 @@
     p.classList.add('ouvert');
     p.disabled = true;
     $('garde-secret').hidden = false;
+    $('boutons-compris').hidden = false;
     if (p.dataset.fete) confettis();
   }
 
@@ -376,6 +378,13 @@
     })();
   }
 
+  // On ne ferme pas pendant la pioche, ni tant que le billet n'a pas été retourné.
+  function peutFermer() {
+    if (!$('etape-attente').hidden) return false;
+    if (!$('etape-papier').hidden && !$('papier').classList.contains('ouvert')) return false;
+    return true;
+  }
+
   /* ---------- Démarrage ---------- */
 
   $('btn-piocher').addEventListener('click', piocher);
@@ -383,10 +392,10 @@
   document.querySelectorAll('[data-fermer]').forEach(b => b.addEventListener('click', fermerFenetre));
   $('fenetre').addEventListener('click', e => {
     // Un clic à côté ferme la fenêtre, sauf pendant la pioche.
-    if (e.target === $('fenetre') && $('etape-attente').hidden) fermerFenetre();
+    if (e.target === $('fenetre') && peutFermer()) fermerFenetre();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !$('fenetre').hidden && $('etape-attente').hidden) fermerFenetre();
+    if (e.key === 'Escape' && !$('fenetre').hidden && peutFermer()) fermerFenetre();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && $('fenetre').hidden) rafraichir();
